@@ -74,7 +74,8 @@ Flat-ground solves take 0.1 to 0.9 s with MUMPS. The paper reports < 100 ms for 
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2018/repos/ethz-adrl__towr
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ethz-adrl__towr.git
+cd ethz-adrl__towr
 docker build --progress=plain -t osrr/ethz-adrl__towr:demo .
 docker run --rm --name osrr_towr osrr/ethz-adrl__towr:demo
 ```
