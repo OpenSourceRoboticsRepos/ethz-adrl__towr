@@ -42,3 +42,10 @@ docker run --rm --name osrr_towr osrr/ethz-adrl__towr:demo
 - Base `ubuntu:20.04`, apt IPOPT 3.11.9 (MUMPS), ifopt 2.0.7 from source, towr built with its unmodified CMakeLists (example + gtest), installed to `/usr/local`.
 - `docker/towr_demo.cc` is built against the installed `towr::towr` package (`find_package(towr)`) and solves 11 scenarios (monoped/biped/HyQ/ANYmal; flat/block/stairs/gap/slope; with and without phase-duration optimization), checking IPOPT status, constraint violation < 1e-3, final base x,y at goal, feet on terrain during contact.
 - `docker/run_demo.sh` (default CMD) runs `towr-test`, `towr-example`, `towr-demo`; ends with `[demo] OVERALL RESULT: PASS|FAIL`. CPU only, ~20 s.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ethz-adrl__towr:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ethz-adrl__towr:demo osrr/ethz-adrl__towr:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
