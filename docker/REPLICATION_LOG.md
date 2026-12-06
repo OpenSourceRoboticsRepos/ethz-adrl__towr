@@ -10,7 +10,7 @@ ros: none (optional ROS 1 wrapper towr_ros not built)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/towr_demo.cc, docker/CMakeLists.txt, docker/run_demo.sh
 base_image: ubuntu:20.04
-gpu_required: no
+gpu_required: "no"
 data: none
 demo: upstream gtest + hopper example, then 11 IPOPT gait/trajectory optimizations (monoped, biped, HyQ, ANYmal; flat, block, stairs, gap, slope; with/without phase-duration optimization) verified for feasibility
 run_command: docker build --progress=plain -t osrr/ethz-adrl__towr:demo . && docker run --rm --name osrr_towr osrr/ethz-adrl__towr:demo
@@ -20,7 +20,7 @@ fixes: none in upstream code; ifopt 2.0.7 built from source (not in Ubuntu apt);
 image_size: 1.82 GB
 build_minutes: 2
 work_minutes: 25
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
